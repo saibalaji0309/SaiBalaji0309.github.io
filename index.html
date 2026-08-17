@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sai Balaji Jallipalli — AI/ML Engineer & Data Scientist</title>
+<meta name="description" content="Portfolio of Sai Balaji Jallipalli — Data Scientist building RAG, agentic AI, and NLP systems." />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="assets/favicon.ico">
+<meta name="theme-color" content="#132C4F">
+
+<!-- Social preview (Open Graph / Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sai Balaji Jallipalli — AI/ML Engineer & Data Scientist">
+<meta property="og:description" content="Portfolio of Sai Balaji Jallipalli — Data Scientist building RAG, agentic AI, and NLP systems.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sai Balaji Jallipalli — AI/ML Engineer & Data Scientist">
+<meta name="twitter:description" content="Portfolio of Sai Balaji Jallipalli — Data Scientist building RAG, agentic AI, and NLP systems.">
+<meta name="twitter:image" content="assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF1F6;
+    --paper-alt:#E1E7F1;
+    --card:#FFFFFF;
+    --ink:#0F2340;
+    --ink-soft:#425475;
+    --blueprint:#2B5AA7;
+    --blueprint-deep:#132C4F;
+    --amber:#C1791C;
+    --amber-soft:#F4E3C8;
+    --moss:#2F7A56;
+    --line:#C9D4E4;
+    --radius:14px;
+    --maxw:1120px;
+    --shadow: 0 1px 2px rgba(15,35,64,.04), 0 8px 24px rgba(15,35,64,.06);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--paper), var(--paper)),
+      repeating-linear-gradient(0deg, rgba(43,90,167,0.05) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(43,90,167,0.05) 0 1px, transparent 1px 40px);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; margin:0; color:var(--ink); letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 28px; }
+  section{ padding:96px 0; position:relative; }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--blueprint);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:""; width:22px; height:1.5px; background:var(--amber); display:inline-block;
+  }
+  .section-title{ font-size:clamp(28px,3.4vw,38px); font-weight:600; margin-bottom:8px; }
+  .section-sub{ color:var(--ink-soft); max-width:56ch; font-size:16px; margin-bottom:48px;}
+
+  /* reveal (progressive enhancement: visible by default, animated only if JS runs) */
+  .reveal{ opacity:1; transform:none; }
+  .js-anim .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .js-anim .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,241,246,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{ max-width:var(--maxw); margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; letter-spacing:-.02em; display:flex; align-items:center; gap:10px;}
+  .brand .dot{ width:9px; height:9px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft); }
+  nav.links{ display:flex; gap:28px; }
+  nav.links a{
+    font-family:'JetBrains Mono', monospace; font-size:13px; text-decoration:none; color:var(--ink-soft);
+    position:relative; padding-bottom:4px; transition:color .25s ease;
+  }
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1.5px; width:0; background:var(--blueprint);
+    transition:width .25s ease;
+  }
+  nav.links a:hover{ color:var(--ink); }
+  nav.links a:hover::after{ width:100%; }
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; text-decoration:none;
+    border:1px solid var(--blueprint-deep); color:var(--blueprint-deep); padding:8px 14px; border-radius:999px;
+    transition:all .25s ease;
+  }
+  .nav-cta:hover{ background:var(--blueprint-deep); color:#fff; }
+  .nav-toggle{ display:none; }
+
+  /* HERO */
+  .hero{ padding:88px 0 60px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center; }
+  .hero p.role{
+    font-family:'JetBrains Mono', monospace; color:var(--blueprint); font-size:14px; letter-spacing:.08em; text-transform:uppercase;
+    margin:0 0 18px;
+  }
+  .hero h1{ font-size:clamp(38px,5.4vw,58px); line-height:1.04; font-weight:700; }
+  .hero h1 span{ color:var(--amber); }
+  .hero .tagline{ margin-top:22px; font-size:17.5px; color:var(--ink-soft); max-width:52ch; }
+  .cta-row{ margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:13.5px; padding:12px 20px; border-radius:10px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{ background:var(--blueprint-deep); color:#fff; box-shadow:var(--shadow); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(19,44,79,.28); }
+  .btn-outline{ border:1px solid var(--line); color:var(--ink); background:var(--card); }
+  .btn-outline:hover{ transform:translateY(-2px); border-color:var(--blueprint); }
+  .btn-resume{ background:var(--amber); color:#fff; box-shadow:var(--shadow); }
+  .btn-resume:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(193,121,28,.32); }
+  .stat-row{ margin-top:44px; display:flex; gap:34px; flex-wrap:wrap; }
+  .stat b{ display:block; font-family:'Space Grotesk',sans-serif; font-size:24px; color:var(--moss); }
+  .stat span{ font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em;}
+
+  /* HERO GRAPH (signature element) */
+  .graph-card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 14px 26px;
+    box-shadow:var(--shadow);
+  }
+  .graph-caption{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--ink-soft); text-align:center; margin-top:10px; letter-spacing:.05em;}
+  svg#ragGraph text{ font-family:'JetBrains Mono', monospace; font-size:11.5px; fill:var(--ink); }
+  .rag-edge{ stroke:var(--blueprint); stroke-width:2; fill:none; stroke-dasharray:6 6; stroke-dashoffset:400; animation:draw 2.6s ease forwards; }
+  .rag-edge.delay1{ animation-delay:.15s; }
+  .rag-edge.delay2{ animation-delay:.55s; }
+  .rag-edge.delay3{ animation-delay:.95s; }
+  .rag-edge.delay4{ animation-delay:1.35s; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .rag-node{ fill:var(--card); stroke:var(--blueprint-deep); stroke-width:2; transform-box:fill-box; transform-origin:center; transition:transform .15s ease, filter .15s ease; }
+  .rag-node.active{ fill:var(--amber-soft); stroke:var(--amber); }
+  .pulse{ animation:pulse 2.4s ease-in-out infinite; transform-origin:center; }
+  @keyframes pulse{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
+
+  /* ABOUT */
+  .about-block{
+    border-left:3px solid var(--amber); padding:6px 0 6px 26px; max-width:820px;
+    font-size:18.5px; color:var(--ink); font-weight:400;
+  }
+  .about-tags{ display:flex; gap:10px; flex-wrap:wrap; margin-top:26px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace; font-size:12px; padding:6px 12px; border-radius:999px;
+    background:var(--card); border:1px solid var(--line); color:var(--ink-soft);
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline{ position:relative; padding-left:34px; }
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:var(--line);
+  }
+  .tl-item{ position:relative; margin-bottom:46px; }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-34px; top:4px; width:14px; height:14px; border-radius:50%;
+    background:var(--card); border:2.5px solid var(--blueprint); box-sizing:border-box;
+  }
+  .tl-card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px; box-shadow:var(--shadow); }
+  .tl-head{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:2px;}
+  .tl-role{ font-size:20px; font-weight:600; }
+  .tl-date{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--blueprint); }
+  .tl-org{ color:var(--ink-soft); font-size:14.5px; font-style:italic; margin-bottom:14px; }
+  .chip-row{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .chip{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; padding:4px 10px; border-radius:6px;
+    background:var(--paper-alt); color:var(--blueprint-deep);
+  }
+  .tl-card ul{ margin:0; padding-left:20px; color:var(--ink); font-size:15px; }
+  .tl-card li{ margin-bottom:9px; }
+  .tl-card li:last-child{ margin-bottom:0; }
+  .tl-card li b{ color:var(--moss); font-weight:600; }
+
+  /* PROJECTS */
+  .proj-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .proj-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px;
+    box-shadow:var(--shadow); transition:transform .28s ease, box-shadow .28s ease; display:flex; flex-direction:column;
+  }
+  .proj-card:hover{ transform:translateY(-6px); box-shadow:0 16px 34px rgba(15,35,64,.14); }
+  .proj-num{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--amber); margin-bottom:10px; }
+  .proj-card h3{ font-size:18.5px; font-weight:600; margin-bottom:10px; line-height:1.3;}
+  .proj-card p{ font-size:14.5px; color:var(--ink-soft); flex-grow:1; margin:0 0 16px; }
+  .proj-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+  .proj-tags span{ font-family:'JetBrains Mono', monospace; font-size:10.5px; padding:3px 8px; border-radius:5px; background:var(--paper-alt); color:var(--blueprint-deep); }
+
+  /* SKILLS */
+  .skills-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px 40px; }
+  .skill-group h4{ font-size:14px; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .skill-group h4::before{ content:""; width:7px; height:7px; background:var(--amber); border-radius:2px; display:inline-block; }
+  .skill-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-chips span{
+    font-family:'JetBrains Mono', monospace; font-size:12px; padding:6px 11px; border-radius:7px;
+    background:var(--card); border:1px solid var(--line); color:var(--ink);
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .skill-chips span:hover{ border-color:var(--blueprint); color:var(--blueprint-deep); }
+
+  /* CERT/ACHIEVEMENTS */
+  .cred-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .cred-list{ list-style:none; margin:0; padding:0; }
+  .cred-list li{
+    display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:14.5px;
+  }
+  .cred-list li:last-child{ border-bottom:none; }
+  .cred-icon{ color:var(--amber); font-size:15px; flex-shrink:0; }
+  .cred-list b{ display:block; font-size:14.5px; color:var(--ink); font-weight:600; }
+  .cred-list small{ color:var(--ink-soft); font-family:'JetBrains Mono', monospace; font-size:11.5px; }
+
+  /* FOOTER / CONTACT */
+  footer{
+    background:var(--blueprint-deep); color:#EAF0FB; padding:90px 0 40px; margin-top:40px;
+  }
+  footer .wrap{ text-align:center; }
+  footer h2{ color:#fff; font-size:clamp(30px,4vw,44px); margin-bottom:16px;}
+  footer p{ color:#B9C7E0; max-width:52ch; margin:0 auto 34px; font-size:16px;}
+  .foot-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:56px;}
+  .foot-links a{
+    font-family:'JetBrains Mono', monospace; font-size:13.5px; text-decoration:none; color:#fff;
+    border:1px solid rgba(255,255,255,.25); padding:11px 20px; border-radius:999px; transition:all .25s ease;
+  }
+  .foot-links a:hover{ background:var(--amber); border-color:var(--amber); transform:translateY(-2px); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid rgba(255,255,255,.14); padding-top:24px; font-family:'JetBrains Mono', monospace; font-size:11.5px; color:#8FA2C4;}
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .proj-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .cred-grid{ grid-template-columns:1fr; }
+    nav.links{ display:none; }
+    .stat-row{ gap:24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .rag-edge{ animation:none; stroke-dashoffset:0; }
+    .pulse{ animation:none; }
+  }
+
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>Sai Balaji</div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch →</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="role">Data Scientist · AI/ML Engineer</p>
+      <h1>Building systems that <span>retrieve, reason,</span> and act.</h1>
+      <p class="tagline">I design and ship production RAG pipelines and agentic AI workflows — turning scattered data and raw model calls into reliable, grounded systems. Currently at Young Minds Technology, based in Telangana, India.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/SaiBalaji0309" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-outline" href="https://linkedin.com/in/jallipalli-sai-balaji" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-outline" href="https://www.kaggle.com/jallipallisaibalaji" target="_blank" rel="noopener">Kaggle ↗</a>
+        <a class="btn btn-resume" href="assets/AiML_Sai_Balaji_exprience.pdf" download>⬇ Download Resume (PDF)</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>300+</b><span>Data Sources Connected</span></div>
+        <div class="stat"><b>1,500+</b><span>Docs Evaluated / Cycle</span></div>
+        <div class="stat"><b>5,000+</b><span>Patient Records / Month</span></div>
+      </div>
+    </div>
+
+    <div class="graph-card">
+      <svg id="ragGraph" viewBox="0 0 420 260" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of a retrieval-augmented generation pipeline: Query connects to Retrieve, which connects to Rank, which connects to Generate, which connects to Answer.">
+        <path class="rag-edge delay1" d="M75,50 L75,110" />
+        <path class="rag-edge delay2" d="M75,140 L165,140" />
+        <path class="rag-edge delay2" d="M75,140 L165,190" />
+        <path class="rag-edge delay3" d="M195,140 L285,110" />
+        <path class="rag-edge delay3" d="M195,190 L285,110" />
+        <path class="rag-edge delay4" d="M315,110 L370,110" />
+
+        <circle class="rag-node" cx="75" cy="30" r="22"/>
+        <text x="75" y="34" text-anchor="middle">Query</text>
+
+        <circle class="rag-node active pulse" cx="75" cy="140" r="26"/>
+        <text x="75" y="144" text-anchor="middle">Retrieve</text>
+
+        <circle class="rag-node" cx="180" cy="140" r="20"/>
+        <text x="180" y="144" text-anchor="middle">Sources</text>
+
+        <circle class="rag-node" cx="180" cy="190" r="20"/>
+        <text x="180" y="194" text-anchor="middle">Rank</text>
+
+        <circle class="rag-node active pulse" cx="300" cy="110" r="26"/>
+        <text x="300" y="114" text-anchor="middle">Generate</text>
+
+        <circle class="rag-node" cx="388" cy="110" r="24"/>
+        <text x="388" y="114" text-anchor="middle">Answer</text>
+      </svg>
+      <p class="graph-caption">// a simplified view of the retrieval pipelines I build</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap reveal">
+    <p class="eyebrow">About</p>
+    <h2 class="section-title">Full-stack across the ML lifecycle</h2>
+    <p class="section-sub">From raw data to a model in production — and back again to measure if it actually worked.</p>
+    <p class="about-block">
+      AI/ML Engineer with hands-on experience building deep learning, NLP, and RAG-based systems for production environments. Skilled across the full machine learning lifecycle — from data engineering and model development in PyTorch and TensorFlow, to deployment with Django REST Framework and FastAPI. I care most about turning unstructured, messy data into systems that are fast, accurate, and actually trustworthy.
+    </p>
+    <div class="about-tags">
+      <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">LangGraph</span>
+      <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">FastAPI</span>
+      <span class="tag">Django REST</span><span class="tag">ChromaDB / FAISS</span><span class="tag">LoRA / PEFT / QLoRA</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--paper-alt);">
+  <div class="wrap reveal">
+    <p class="eyebrow">Career Timeline</p>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">Two roles, one thread: making backend systems and AI pipelines reliable enough to trust in production.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-card">
+          <div class="tl-head">
+            <span class="tl-role">Data Scientist</span>
+            <span class="tl-date">JUL 2025 — JUL 2026</span>
+          </div>
+          <div class="tl-org">Young Minds Technology Pvt. Ltd., Tirupati, Andhra Pradesh</div>
+          <div class="chip-row">
+            <span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">GPT-4</span>
+            <span class="chip">BERT</span><span class="chip">FAISS</span><span class="chip">ChromaDB</span>
+            <span class="chip">LoRA/PEFT/QLoRA</span>
+          </div>
+          <ul>
+            <li>Architected and deployed a RAG-based intelligent retrieval system connecting <b>300+ data sources</b>, enabling semantic search and automated document querying at scale.</li>
+            <li>Orchestrated multi-agent workflows in LangGraph, decomposing document-processing tasks into tool-calling steps for autonomous, end-to-end execution.</li>
+            <li>Refined LLM output quality and token efficiency through prompt and context engineering — few-shot prompting, chain-of-thought reasoning, structured output design.</li>
+            <li>Fine-tuned LLMs using LoRA, PEFT, and QLoRA for domain-specific tasks, lowering compute overhead while preserving accuracy.</li>
+            <li>Established an evaluation framework using hallucination detection and RAGAS metrics, validating output across <b>1,500+ documents</b> per cycle.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <div class="tl-card">
+          <div class="tl-head">
+            <span class="tl-role">Software Engineer — Backend (Django)</span>
+            <span class="tl-date">NOV 2024 — APR 2025</span>
+          </div>
+          <div class="tl-org">MediMind AI Solutions Pvt. Ltd., Hyderabad, India</div>
+          <div class="chip-row">
+            <span class="chip">Django</span><span class="chip">DRF</span><span class="chip">MySQL</span>
+            <span class="chip">Git</span><span class="chip">JWT</span>
+          </div>
+          <ul>
+            <li>Spearheaded backend development for a Hospital Care Management System supporting <b>5,000+ patient records</b> monthly.</li>
+            <li>Modeled normalized MySQL schemas across 6 core modules, improving query performance and eliminating redundancy.</li>
+            <li>Engineered 15+ RESTful APIs, cutting integration time by <b>40%</b> for new hospital partners.</li>
+            <li>Automated bulk data-upload scripts, saving 20+ hours/week at <b>99.5% accuracy</b>.</li>
+            <li>Optimized MySQL queries and indexing, reducing data retrieval time by <b>50%</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap reveal">
+    <p class="eyebrow">Selected Work</p>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Built during an AI/ML internship at AI Variant, Hyderabad (Apr 2024 – Aug 2025).</p>
+
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-num">01</div>
+        <h3>AI Resume Evaluator — RAG Document Q&A</h3>
+        <p>A RAG pipeline that parses resume PDFs, chunks and embeds content into ChromaDB, and lets recruiters query candidate documents conversationally instead of reading full files.</p>
+        <div class="proj-tags"><span>FastAPI</span><span>LangChain</span><span>ChromaDB</span><span>MySQL</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">02</div>
+        <h3>Reliance Industries Stock Price Analysis</h3>
+        <p>RNN/LSTM models forecasting stock prices at 92% accuracy, with a Streamlit + Tableau dashboard visualizing 5+ years of market trends for the analytics team.</p>
+        <div class="proj-tags"><span>RNN</span><span>LSTM</span><span>Streamlit</span><span>Tableau</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">03</div>
+        <h3>Conversational AI Agent — ReAct + LangGraph</h3>
+        <p>A multi-turn chatbot handling 100+ daily queries at 90% intent accuracy, integrating live Arxiv/Wikipedia/Web Search tools to cut response latency by 60%.</p>
+        <div class="proj-tags"><span>LangGraph</span><span>ReAct</span><span>Search APIs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--paper-alt);">
+  <div class="wrap reveal">
+    <p class="eyebrow">Toolbox</p>
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">The stack I reach for, grouped by where it fits in the pipeline.</p>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Generative AI &amp; LLMs</h4>
+        <div class="skill-chips"><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>ChromaDB</span><span>FAISS</span><span>Prompt Engineering</span><span>LoRA/PEFT/QLoRA</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>ML / DL</h4>
+        <div class="skill-chips"><span>TensorFlow</span><span>PyTorch</span><span>Keras</span><span>Scikit-learn</span><span>Computer Vision</span><span>NLP (spaCy, NLTK)</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Backend Development</h4>
+        <div class="skill-chips"><span>Django</span><span>Django REST Framework</span><span>FastAPI</span><span>Flask</span><span>RESTful APIs</span><span>Docker</span><span>AWS, Azure</span></div>
+      </div>
+      <div class="skill-group">
+        <h4>Data &amp; Tools</h4>
+        <div class="skill-chips"><span>NumPy</span><span>Pandas</span><span>EDA</span><span>Tableau</span><span>Git / GitHub</span><span>MySQL</span><span>AWS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="wrap reveal">
+    <p class="eyebrow">Recognition</p>
+    <h2 class="section-title">Certifications &amp; Achievements</h2>
+    <p class="section-sub">Education: B.Tech, Electronics &amp; Communication Engineering — Vishnu Institute of Technology (2020–2024).</p>
+
+    <div class="cred-grid">
+      <ul class="cred-list">
+        <li><span class="cred-icon">▣</span><div><b>Star Performer Award</b><small>Young Minds Technology — Feb 2026</small></div></li>
+        <li><span class="cred-icon">▣</span><div><b>Python Programming — Professional Training</b><small>Centre of Excellence, National Instruments Innovation Centre</small></div></li>
+      </ul>
+      <ul class="cred-list">
+        <li><span class="cred-icon">▣</span><div><b>AI Variant Data Science Internship</b><small>Ref: AIV/23-24/Q1/03/14543</small></div></li>
+        <li><span class="cred-icon">▣</span><div><b>Cybersecurity Essentials &amp; PCAP</b><small>Cisco Networking Academy — Aug 2023</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center; color:#9DB4DC;">Get in touch</p>
+    <h2>Let's build something worth trusting.</h2>
+    <p>Open to Data Science, GenAI/LLM engineering, and backend roles. I reply to every message.</p>
+    <div class="foot-links">
+      <a href="mailto:jallipallisai621@gmail.com">✉ jallipallisai621@gmail.com</a>
+      <a href="tel:+919676408973">☎ +91 9676408973</a>
+      <a href="https://github.com/SaiBalaji0309" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/jallipalli-sai-balaji" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.kaggle.com/jallipallisaibalaji" target="_blank" rel="noopener">Kaggle</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© Sai Balaji Jallipalli</span>
+      <span>Khammam, Telangana, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal (progressive enhancement — page is fully usable without this)
+  if('IntersectionObserver' in window){
+    document.documentElement.classList.add('js-anim');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('is-visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+
+  // Cursor-reactive hero graph — nodes glow/scale based on pointer proximity
+  (function(){
+    const svg = document.getElementById('ragGraph');
+    if(!svg || !window.matchMedia) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(window.matchMedia('(hover: none)').matches) return; // skip on touch devices
+
+    const nodes = Array.from(svg.querySelectorAll('.rag-node'));
+    const RADIUS = 90; // proximity influence range, in SVG viewBox units
+
+    function handleMove(evt){
+      const pt = svg.createSVGPoint();
+      pt.x = evt.clientX; pt.y = evt.clientY;
+      const ctm = svg.getScreenCTM();
+      if(!ctm) return;
+      const loc = pt.matrixTransform(ctm.inverse());
+
+      nodes.forEach(node => {
+        const cx = parseFloat(node.getAttribute('cx'));
+        const cy = parseFloat(node.getAttribute('cy'));
+        const dist = Math.hypot(loc.x - cx, loc.y - cy);
+        const proximity = Math.max(0, 1 - dist / RADIUS);
+        node.style.transform = `scale(${1 + proximity * 0.16})`;
+        node.style.filter = proximity > 0.04
+          ? `drop-shadow(0 0 ${6 + proximity * 9}px rgba(193,121,28,${0.18 + proximity * 0.45}))`
+          : '';
+      });
+    }
+    function reset(){
+      nodes.forEach(node => { node.style.transform = ''; node.style.filter = ''; });
+    }
+    svg.addEventListener('mousemove', handleMove);
+    svg.addEventListener('mouseleave', reset);
+  })();
+</script>
+</body>
+</html>
